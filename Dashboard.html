@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fitness Logger Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">💪 FitnessLoggerAI</div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="business.html">Business</a></li>
+    <li><a href="survey.html">Survey</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="dashboard-hero">
+  <div class="hero-text">
+    <h2>Welcome, <span>User</span>!</h2>
+    <p>Log your workouts, track calories burned, and total weight lifted.</p>
+  </div>
+  <div class="hero-image">
+    <img src="assets/images/ambitious-studio-rick-barrett-w7jYaN7GqyA-unsplash.jpg" alt="Gym Hero Image">
+  </div>
+</section>
+
+<!-- WORKOUT LOG + AI -->
+<section class="dashboard-logging">
+  <!-- Log Workout Card -->
+  <div class="card input-card">
+    <h3>Log Workout</h3>
+    <img class="card-icon" src="assets/images/exercises/benchpress.png" alt="Exercise Icon">
+    <select id="exercise">
+      <optgroup label="Chest">
+        <option value="Bench Press" data-met="6">Bench Press</option>
+        <option value="Incline Bench Press" data-met="6">Incline Bench Press</option>
+        <option value="Push-Ups" data-met="8">Push-Ups</option>
+      </optgroup>
+      <optgroup label="Legs">
+        <option value="Squats" data-met="6">Squats</option>
+        <option value="Lunges" data-met="6">Lunges</option>
+      </optgroup>
+      <optgroup label="Back">
+        <option value="Pull-Ups" data-met="8">Pull-Ups</option>
+        <option value="Deadlift" data-met="6">Deadlift</option>
+      </optgroup>
+      <optgroup label="Cardio">
+        <option value="Treadmill Running" data-met="9.8">Treadmill Running</option>
+        <option value="Jump Rope" data-met="12">Jump Rope</option>
+      </optgroup>
+      <!-- add more exercises here -->
+    </select>
+
+    <input type="number" id="sets" placeholder="Sets">
+    <input type="number" id="reps" placeholder="Reps">
+    <input type="number" id="weight" placeholder="Weight per Rep (kg)">
+    <button onclick="saveWorkout()" class="btn primary">Calculate & Save</button>
+  </div>
+
+  <!-- AI Workout Card -->
+  <div class="card ai-card">
+    <h3>AI Workout Suggestion</h3>
+    <img src="assets/images/ai-workout.png" alt="AI Icon" class="card-icon">
+    <p id="aiSuggestion">Your AI-generated workout will appear here!</p>
+    <button onclick="generateAIWorkout()" class="btn secondary">Generate AI Workout</button>
+  </div>
+</section>
+
+<!-- Workout History -->
+<section class="dashboard-history">
+  <h3>Your Workout History</h3>
+  <ul id="workoutList"></ul>
+</section>
+
+<!-- Charts -->
+<section class="dashboard-charts">
+  <h3>Calories Burned Chart</h3>
+  <canvas id="calorieChart" width="600" height="250"></canvas>
+
+  <h3>Total Weight Lifted Chart</h3>
+  <canvas id="weightChart" width="600" height="250"></canvas>
+</section>
+
+<script src="js/dashboard.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>
